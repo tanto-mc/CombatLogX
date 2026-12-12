@@ -1,6 +1,10 @@
 package combatlogx.expansion.cheat.prevention.configuration;
 
+import org.jetbrains.annotations.Nullable;
+
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.permissions.Permission;
+import org.bukkit.permissions.PermissionDefault;
 
 public final class ItemConfiguration implements IItemConfiguration {
     private boolean preventDrop;
@@ -12,6 +16,8 @@ public final class ItemConfiguration implements IItemConfiguration {
     private boolean preventTotem;
     private boolean preventRiptide;
     private boolean riptideRetag;
+    private String bypassPermissionName;
+    private transient Permission bypassPermission;
 
     public ItemConfiguration() {
         this.preventDrop = true;
@@ -23,6 +29,8 @@ public final class ItemConfiguration implements IItemConfiguration {
         this.preventTotem = false;
         this.preventRiptide = false;
         this.riptideRetag = false;
+        this.bypassPermissionName = null;
+        this.bypassPermission = null;
     }
 
     @Override
@@ -36,6 +44,7 @@ public final class ItemConfiguration implements IItemConfiguration {
         setPreventTotem(config.getBoolean("prevent-totem", false));
         setPreventRiptide(config.getBoolean("prevent-riptide", false));
         setRiptideRetag(config.getBoolean("riptide-retag", false));
+        setBypassPermissionName(config.getString("bypass-permission"));
     }
 
     @Override
@@ -117,5 +126,30 @@ public final class ItemConfiguration implements IItemConfiguration {
 
     public void setPreventFireworks(boolean preventFireworks) {
         this.preventFireworks = preventFireworks;
+    }
+
+    public @Nullable String getBypassPermissionName() {
+        return this.bypassPermissionName;
+    }
+
+    public void setBypassPermissionName(@Nullable String permissionName) {
+        this.bypassPermissionName = permissionName;
+        this.bypassPermission = null;
+    }
+
+    @Override
+    public @Nullable Permission getBypassPermission() {
+        if (this.bypassPermission != null) {
+            return this.bypassPermission;
+        }
+
+        String permissionName = getBypassPermissionName();
+        if (permissionName == null || permissionName.isEmpty()) {
+            return null;
+        }
+
+        String permissionDescription = "CombatLogX CheatPrevention items bypass.";
+        this.bypassPermission = new Permission(permissionName, permissionDescription, PermissionDefault.FALSE);
+        return this.bypassPermission;
     }
 }

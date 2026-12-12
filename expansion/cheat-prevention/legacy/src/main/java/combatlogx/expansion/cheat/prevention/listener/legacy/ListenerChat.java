@@ -6,6 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
+import org.bukkit.permissions.Permission;
 
 import combatlogx.expansion.cheat.prevention.ICheatPreventionExpansion;
 import combatlogx.expansion.cheat.prevention.configuration.IChatConfiguration;
@@ -24,6 +25,10 @@ public final class ListenerChat extends CheatPreventionListener {
                 return;
             }
 
+            if (hasBypassPermission(player)) {
+                return;
+            }
+
             e.setCancelled(true);
             sendMessage(player, "expansion.cheat-prevention.no-chat");
         }
@@ -32,6 +37,16 @@ public final class ListenerChat extends CheatPreventionListener {
     private @NotNull IChatConfiguration getChatConfiguration() {
         ICheatPreventionExpansion cheatPrevention = getCheatPrevention();
         return cheatPrevention.getChatConfiguration();
+    }
+
+    private boolean hasBypassPermission(Player player) {
+        IChatConfiguration chatConfiguration = getChatConfiguration();
+        Permission bypassPermission = chatConfiguration.getBypassPermission();
+        if (bypassPermission == null) {
+            return false;
+        }
+
+        return player.hasPermission(bypassPermission);
     }
 
     private boolean isChatDisabled() {
