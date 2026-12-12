@@ -246,9 +246,9 @@ public final class CheatPreventionExpansion extends Expansion implements ICheatP
 
         // PlayerPickupItemEvent was deprecated in favor of EntityPickupItemEvent in 1.12.
         if (majorVersion > 1 || (majorVersion == 1 && minorVersion >= 12)) {
-            new ListenerLegacyItemPickup(this).register();
-        } else {
             new ListenerModernItemPickup(this).register();
+        } else {
+            new ListenerLegacyItemPickup(this).register();
         }
 
         // The Riptide enchantment was added in 1.13.
