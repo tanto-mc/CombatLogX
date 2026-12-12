@@ -10,6 +10,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityPotionEffectEvent;
 import org.bukkit.event.entity.EntityPotionEffectEvent.Action;
+import org.bukkit.permissions.Permission;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -27,6 +28,10 @@ public class ListenerModernPotions extends CheatPreventionListener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onTag(PlayerTagEvent e) {
         Player player = e.getPlayer();
+        if (hasBypassPermission(player)) {
+            return;
+        }
+
         Collection<PotionEffect> activePotionEffectCollection = player.getActivePotionEffects();
         for (PotionEffect potionEffect : activePotionEffectCollection) {
             PotionEffectType potionEffectType = potionEffect.getType();
@@ -53,6 +58,10 @@ public class ListenerModernPotions extends CheatPreventionListener {
             return;
         }
 
+        if (hasBypassPermission(player)) {
+            return;
+        }
+
         PotionEffectType potionEffectType = e.getModifiedType();
         if (isBlocked(potionEffectType)) {
             e.setCancelled(true);
@@ -62,6 +71,16 @@ public class ListenerModernPotions extends CheatPreventionListener {
     private @NotNull IPotionConfiguration getPotionConfiguration() {
         ICheatPreventionExpansion expansion = getCheatPrevention();
         return expansion.getPotionConfiguration();
+    }
+
+    private boolean hasBypassPermission(Player player) {
+        IPotionConfiguration potionConfiguration = getPotionConfiguration();
+        Permission bypassPermission = potionConfiguration.getBypassPermission();
+        if (bypassPermission == null) {
+            return false;
+        }
+
+        return player.hasPermission(bypassPermission);
     }
 
     private boolean isBlocked(@NotNull PotionEffectType effectType) {

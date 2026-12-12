@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.NotNull;
 
 import org.bukkit.entity.Player;
+import org.bukkit.permissions.Permission;
 
 import com.github.sirblobman.api.folia.details.TaskDetails;
 import com.github.sirblobman.api.folia.scheduler.TaskScheduler;
@@ -39,7 +40,7 @@ public final class ElytraRetagTask extends TaskDetails {
         ICombatManager combatManager = combatLogX.getCombatManager();
         List<Player> playerList = combatManager.getPlayersInCombat();
         for (Player player : playerList) {
-            if (player.isGliding()) {
+            if (player.isGliding() && !hasBypassPermission(player)) {
                 combatManager.tag(player, null, TagType.UNKNOWN, TagReason.UNKNOWN);
             }
         }
@@ -59,6 +60,16 @@ public final class ElytraRetagTask extends TaskDetails {
     private @NotNull IItemConfiguration getItemConfiguration() {
         ICheatPreventionExpansion expansion = getCheatPrevention();
         return expansion.getItemConfiguration();
+    }
+
+    private boolean hasBypassPermission(Player player) {
+        IItemConfiguration itemConfiguration = getItemConfiguration();
+        Permission bypassPermission = itemConfiguration.getBypassPermission();
+        if (bypassPermission == null) {
+            return false;
+        }
+
+        return player.hasPermission(bypassPermission);
     }
 
     private @NotNull Expansion getExpansion() {

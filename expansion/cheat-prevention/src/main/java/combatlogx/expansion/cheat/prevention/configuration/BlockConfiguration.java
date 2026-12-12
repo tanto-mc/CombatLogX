@@ -6,8 +6,11 @@ import java.util.EnumSet;
 import java.util.Set;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.permissions.Permission;
+import org.bukkit.permissions.PermissionDefault;
 
 import com.github.sirblobman.api.shaded.xseries.XMaterial;
 
@@ -21,6 +24,8 @@ public final class BlockConfiguration implements IBlockConfiguration {
     private boolean preventBreaking;
     private boolean preventPlacing;
     private boolean preventPortalCreation;
+    private String bypassPermissionName;
+    private transient Permission bypassPermission;
 
     public BlockConfiguration() {
         this.preventInteraction = false;
@@ -31,6 +36,8 @@ public final class BlockConfiguration implements IBlockConfiguration {
         this.preventInteractionSet = EnumSet.noneOf(XMaterial.class);
         this.preventBreakingSet = EnumSet.noneOf(XMaterial.class);
         this.preventPlacingSet = EnumSet.noneOf(XMaterial.class);
+        this.bypassPermissionName = null;
+        this.bypassPermission = null;
     }
 
     @Override
@@ -43,6 +50,8 @@ public final class BlockConfiguration implements IBlockConfiguration {
         setPreventInteractionTypes(parseEnums(config.getStringList("prevent-interaction-list"), XMaterial.class));
         setPreventBreakingTypes(parseEnums(config.getStringList("prevent-breaking-list"), XMaterial.class));
         setPreventPlacingTypes(parseEnums(config.getStringList("prevent-placing-list"), XMaterial.class));
+
+        setBypassPermissionName(config.getString("bypass-permission"));
     }
 
     @Override
@@ -124,5 +133,30 @@ public final class BlockConfiguration implements IBlockConfiguration {
     public boolean isPreventPlacing(@NotNull XMaterial blockType) {
         Set<XMaterial> typeSet = getPreventPlacingTypes();
         return typeSet.contains(blockType);
+    }
+
+    public @Nullable String getBypassPermissionName() {
+        return this.bypassPermissionName;
+    }
+
+    public void setBypassPermissionName(@Nullable String permissionName) {
+        this.bypassPermissionName = permissionName;
+        this.bypassPermission = null;
+    }
+
+    @Override
+    public @Nullable Permission getBypassPermission() {
+        if (this.bypassPermission != null) {
+            return this.bypassPermission;
+        }
+
+        String permissionName = getBypassPermissionName();
+        if (permissionName == null || permissionName.isEmpty()) {
+            return null;
+        }
+
+        String permissionDescription = "CombatLogX CheatPrevention blocks bypass.";
+        this.bypassPermission = new Permission(permissionName, permissionDescription, PermissionDefault.FALSE);
+        return this.bypassPermission;
     }
 }

@@ -91,7 +91,7 @@ bukkit {
         register("togglepvp") {
             description = "Enable or disable PVP for a player."
             permission = "combatlogx.command.togglepvp"
-            description = """
+            usage = """
                 /<command> check
                 /<command> on/off
                 /<command> admin on/off <player>
@@ -108,6 +108,61 @@ bukkit {
 
         register("combatlogx.bypass.force.field") {
             description = "Default force-field bypass permission if not configured."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.blocks") {
+            description = "Bypass the Cheat Prevention block restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.buckets") {
+            description = "Bypass the Cheat Prevention bucket restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.chat") {
+            description = "Bypass the Cheat Prevention chat restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.commands") {
+            description = "Bypass the Cheat Prevention command restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.entities") {
+            description = "Bypass the Cheat Prevention entity interaction restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.flight") {
+            description = "Bypass the Cheat Prevention flight restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.game-mode") {
+            description = "Bypass the Cheat Prevention game mode restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.inventories") {
+            description = "Bypass the Cheat Prevention inventory restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.items") {
+            description = "Bypass the Cheat Prevention item restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.potions") {
+            description = "Bypass the Cheat Prevention potion restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.teleportation") {
+            description = "Bypass the Cheat Prevention teleportation restrictions."
             default = BukkitPluginDescription.Permission.Default.FALSE
         }
 
@@ -202,6 +257,61 @@ paper {
 
         register("combatlogx.bypass.force.field") {
             description = "Default force-field bypass permission if not configured."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.blocks") {
+            description = "Bypass the Cheat Prevention block restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.buckets") {
+            description = "Bypass the Cheat Prevention bucket restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.chat") {
+            description = "Bypass the Cheat Prevention chat restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.commands") {
+            description = "Bypass the Cheat Prevention command restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.entities") {
+            description = "Bypass the Cheat Prevention entity interaction restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.flight") {
+            description = "Bypass the Cheat Prevention flight restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.game-mode") {
+            description = "Bypass the Cheat Prevention game mode restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.inventories") {
+            description = "Bypass the Cheat Prevention inventory restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.items") {
+            description = "Bypass the Cheat Prevention item restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.potions") {
+            description = "Bypass the Cheat Prevention potion restrictions."
+            default = BukkitPluginDescription.Permission.Default.FALSE
+        }
+
+        register("combatlogx.bypass.cheat-prevention.teleportation") {
+            description = "Bypass the Cheat Prevention teleportation restrictions."
             default = BukkitPluginDescription.Permission.Default.FALSE
         }
 
